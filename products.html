@@ -18,7 +18,7 @@
       ></script>
    </head>
    <body>
-      <header class="bg-[#FFFFFF] border-b shadow-sm">
+      <header class="bg-white/40 border-b sticky top-0 z-20 backdrop-blur-2xl">
          <div class="navbar px-4 container mx-auto">
             <div class="navbar-start">
                <a class="text-2xl text-[#4F39F6] font-semibold">SwiftCart</a>
@@ -33,8 +33,11 @@
             </div>
             <div class="navbar-end gap-5 lg:gap-0">
                <div>
-                  <i class="fa-solid fa-cart-shopping text-xl"></i>
-                  <!-- <i class="fa-regular fa-cart-shopping"></i> -->
+                  <div class="relative">
+                     <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                     <span class="bg-[#4F39F6] p-0.5 rounded-full text-xs text-white font-semibold absolute -top-2 -right-0.5">20</span>
+                  </div>
+                  
                </div>
                <!-- Dropdown for small screen -->
                <div class="dropdown dropdown-end block lg:hidden">

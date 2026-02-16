@@ -1,6 +1,6 @@
 // Load products
 const load3Products = async () => {
-   manageLoading(true);
+   manageLoadingHome(true);
    let url = `https://fakestoreapi.com/products`;
    const res = await fetch(url);
    const products = await res.json();
@@ -8,7 +8,7 @@ const load3Products = async () => {
 };
 
 const showProductForHome = (products) => {
-   manageLoading(false);
+   manageLoadingHome(false);
    const limited3Pro = products.slice(1, 5);
    const trendingContainer = document.getElementById('trending-container');
    trendingContainer.innerHTML = '';
@@ -45,16 +45,16 @@ const showProductForHome = (products) => {
 };
 
 // Manage loading spinner
-const manageLoading = (loading) => {
+const manageLoadingHome = (loading) => {
    const spinnerDiv = document.getElementById('spinnerDiv');
-   const cardsDiv = document.getElementById('trending-container');
+   const trendingDiv = document.getElementById('trending-container');
 
    if (loading === true) {
       spinnerDiv.classList.remove('hidden');
-      cardsDiv.classList.add('hidden');
+      trendingDiv.classList.add('hidden');
    } else {
       spinnerDiv.classList.add('hidden');
-      cardsDiv.classList.remove('hidden');
+      trendingDiv.classList.remove('hidden');
    }
 };
 

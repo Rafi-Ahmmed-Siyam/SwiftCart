@@ -17,7 +17,7 @@ const loadProductDetails = async (id) => {
 
 // Load products
 const loadProducts = async (category = 'all') => {
-   manageLoading(true)
+   manageLoading(true);
    let url = `https://fakestoreapi.com/products`;
 
    if (category !== 'all') {
@@ -46,7 +46,7 @@ const showDetails = (product) => {
                <span class="text-[#949AA4]">3.5 (500)</span>
             </div>
       </div>
-      <div class="modal-action flex gap-3">
+      <div class="modal-action flex gap-3 mt-6">
          <button class="btn bg-[#4F39F6] hover:bg-[#3d2dbd] text-white flex-1">
             <i class="fa-solid fa-cart-shopping"></i> Add to Cart
          </button>
@@ -62,7 +62,7 @@ const showDetails = (product) => {
 
 // Show Products
 const showProducts = (products) => {
-   manageLoading(false)
+   manageLoading(false);
    const productsContainer = document.getElementById('cards-container');
    productsContainer.innerHTML = '';
    products.forEach((product) => {
@@ -137,11 +137,13 @@ const manageLoading = (loading) => {
    if (loading === true) {
       spinnerDiv.classList.remove('hidden');
       cardsDiv.classList.add('hidden');
-   }else{
+   } else {
       spinnerDiv.classList.add('hidden');
       cardsDiv.classList.remove('hidden');
    }
 };
+
+
 
 loadCategories();
 loadProducts();
