@@ -15,6 +15,19 @@ const loadProductDetails = async (id) => {
    showDetails(sinPro);
 };
 
+// Load products
+const loadProducts = async (category = 'all') => {
+   manageLoading(true)
+   let url = `https://fakestoreapi.com/products`;
+
+   if (category !== 'all') {
+      url = `https://fakestoreapi.com/products/category/${category}`;
+   }
+   const res = await fetch(url);
+   const products = await res.json();
+   showProducts(products);
+};
+
 // Show modals
 const showDetails = (product) => {
    const modalBox = document.getElementById('modal-content-box');
@@ -47,20 +60,9 @@ const showDetails = (product) => {
    my_modal_1.showModal();
 };
 
-// Load products
-const loadProducts = async (category = 'all') => {
-   let url = `https://fakestoreapi.com/products`;
-
-   if (category !== 'all') {
-      url = `https://fakestoreapi.com/products/category/${category}`;
-   }
-   const res = await fetch(url);
-   const products = await res.json();
-   showProducts(products);
-};
-
 // Show Products
 const showProducts = (products) => {
+   manageLoading(false)
    const productsContainer = document.getElementById('cards-container');
    productsContainer.innerHTML = '';
    products.forEach((product) => {
@@ -85,8 +87,8 @@ const showProducts = (products) => {
             <h2 class="card-title mt-2">${product.title.slice(0, 25)}...</h2>
             <p class="text-[#161E2D] text-xl font-bold">$ 109.95</p>
             <div class=" flex gap-3 mt-3">
-               <button onclick="loadProductDetails(${product.id})" class="btn btn btn-sm btn-outline text-[#161E2D] border-gray-300 shadow-sm flex-1"><i class="fa-regular fa-eye"></i>Details</button>
-               <button class="btn btn btn-sm bg-[#4F39F6] text-white border-none flex-1"> <i class="fa-solid fa-cart-shopping"> </i>Add</button>
+               <button onclick="loadProductDetails(${product.id})" class="btn btn-sm btn-outline text-[#161E2D] border-gray-300 shadow-sm flex-1"><i class="fa-regular fa-eye"></i>Details</button>
+               <button class="btn btn-primary btn-sm bg-[#4F39F6] text-white border-none flex-1"> <i class="fa-solid fa-cart-shopping"> </i>Add</button>
             </div>
          </div>
       `;
@@ -125,6 +127,20 @@ const manageBtnActive = async (clickedBtn) => {
       btn.classList.remove('bg-[#4F39F6]', 'text-white');
    });
    clickedBtn.classList.add('bg-[#4F39F6]', 'text-white');
+};
+
+// Manage loading spinner
+const manageLoading = (loading) => {
+   const spinnerDiv = document.getElementById('spinnerDiv');
+   const cardsDiv = document.getElementById('cards-container');
+
+   if (loading === true) {
+      spinnerDiv.classList.remove('hidden');
+      cardsDiv.classList.add('hidden');
+   }else{
+      spinnerDiv.classList.add('hidden');
+      cardsDiv.classList.remove('hidden');
+   }
 };
 
 loadCategories();
