@@ -35,7 +35,7 @@ const showProductForHome = (products) => {
             <h2 class="card-title mt-2">${product.title.slice(0, 25)}...</h2>
             <p class="text-[#161E2D] text-xl font-bold">$ 109.95</p>
             <div class=" flex gap-3 mt-3">
-               <a href="/products.html" class="btn btn-primary btn-sm bg-[#4F39F6] text-white shadow-sm flex-1">View All</a>
+               <a href="../products.html" class="btn btn-primary btn-sm bg-[#4F39F6] text-white shadow-sm flex-1">View All</a>
             </div>
          </div>
       `;
