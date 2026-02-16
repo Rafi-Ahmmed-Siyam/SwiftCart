@@ -35,8 +35,7 @@ const showProductForHome = (products) => {
             <h2 class="card-title mt-2">${product.title.slice(0, 25)}...</h2>
             <p class="text-[#161E2D] text-xl font-bold">$ 109.95</p>
             <div class=" flex gap-3 mt-3">
-               <button class="btn btn-sm btn-outline text-[#161E2D] border-gray-300 shadow-sm flex-1"><i class="fa-regular fa-eye"></i>Details</button>
-               <button class="btn btn-primary btn-sm bg-[#4F39F6] text-white border-none flex-1"> <i class="fa-solid fa-cart-shopping"> </i>Add</button>
+               <a href="/products.html" class="btn btn-primary btn-sm bg-[#4F39F6] text-white shadow-sm flex-1">View All</a>
             </div>
          </div>
       `;
@@ -58,4 +57,57 @@ const manageLoadingHome = (loading) => {
    }
 };
 
+// For navbar cart count
+const showCartCount = () => {
+   const cartID = localStorage.getItem('cart');
+   const cartArr = JSON.parse(cartID);
+   const countSpan = document.getElementById('countSpan');
+   countSpan.innerText = cartArr?.length || 0;
+};
+
+// load cart data and count total price
+const showCartData = async () => {
+   console.log('click');
+   const cartID = localStorage.getItem('cart');
+   const cartArr = JSON.parse(cartID);
+   const res = await fetch('https://fakestoreapi.com/products');
+   const allProducts = await res.json();
+
+   const userCart = allProducts.filter((product) =>
+      cartArr.includes(product.id)
+   );
+
+   const totalPrice = userCart.reduce((acc, currentValue) => {
+      return acc + currentValue.price;
+   }, 0);
+
+   showCartModal(userCart, totalPrice);
+};
+
+// Show modal
+const showCartModal = (cartData, total) => {
+   const modalBox = document.getElementById('cartModalBox');
+   modalBox.innerHTML = '';
+   cartData.forEach((cart) => {
+      const div = document.createElement('div');
+      div.innerHTML = `
+      <div class="border border-white p-3 flex items-center justify-center gap-4 bg-white rounded-lg">
+         <div>
+            <img class="max-w-10" src="${cart.image}" alt="${cart.title}">
+         </div>
+         <div>
+            <h2 class="text-sm font-medium capitalize">Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops</h2>
+            <p class="font-bold mt-2">$${cart.price}</p>
+         </div>
+      </div>
+   `;
+      modalBox.append(div);
+   });
+
+   const totalPrice = document.getElementById('totalPrice');
+   totalPrice.innerText = total.toFixed(2);
+   my_modal_3.showModal();
+};
+
 load3Products();
+showCartCount();

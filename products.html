@@ -32,13 +32,17 @@
                </ul>
             </div>
             <div class="navbar-end gap-5 lg:gap-0">
-               <div>
-                  <div class="relative">
-                     <i class="fa-solid fa-cart-shopping text-2xl"></i>
-                     <span class="bg-[#4F39F6] p-0.5 rounded-full text-xs text-white font-semibold absolute -top-2 -right-0.5">20</span>
+               
+               
+    
+               <div onclick="showCartData()" role="button" class="btn btn-ghost btn-circle">
+                  <div class="indicator">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /> </svg>
+                     <span id="countSpan" class="badge badge-sm indicator-item bg-[#4f39f6] text-white">8</span>
                   </div>
-                  
                </div>
+      
+    
                <!-- Dropdown for small screen -->
                <div class="dropdown dropdown-end block lg:hidden">
                   <div tabindex="0" role="button" class="m-1">
@@ -60,7 +64,6 @@
       <main class="py-12">
           <h2 class="text-center text-4xl text-black  font-bold">Our Products</h2>
 
-
          <!-- Products category -->
          <section  class="container mx-auto py-16 px-5">
             <!-- Category Container -->
@@ -72,6 +75,7 @@
             <div id="spinnerDiv" class="flex justify-center items-center mt-9  min-h-96 hidden">
                <span class="loading loading-spinner text-info w-9"></span>
             </div>
+
             <!-- Cards container -->
              <div id="cards-container" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 justify-center items-center gap-5">
                <!-- Dynamic cards -->
@@ -82,6 +86,26 @@
       <dialog id="my_modal_1" class="modal">
       <div id="modal-content-box" class="modal-box">
        <!-- Dynamic modal content -->
+      </div>
+      </dialog>
+
+      <!-- Cart modal -->
+      <dialog id="my_modal_2" class="modal">
+      <div  class="modal-box bg-gray-200">
+         
+            <div id="cartModalBox" class="flex flex-col gap-y-2">
+               <!-- Dynamic card -->
+            </div>
+
+            <div class="flex justify-end items-center mt-5">
+               <p  class="text-base font-bold text-black">Total: $<span id="totalPrice">5000</span></p>
+            </div>
+         
+         <div class="modal-action">
+            <form method="dialog">
+            <button class="btn ">Close</button>
+            </form>
+         </div>
       </div>
       </dialog>
       <!-- Footer -->

@@ -40,7 +40,7 @@ const showDetails = (product) => {
       <h3 class="text-lg font-bold text-center capitalize">jallraven - Foldsack No. 1 Backpack, Fits 15 Laptops</h3>
       <p class="py-4 text-center text-sm text-[#62676d] capitalize">Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday</p>
       <div class="flex justify-between items-center mt-4">
-            <div class="badge text-sm py-3 px-3 bg-[#E0E7FF] capitalize">men's clothing</div>
+            <div class="badge text-sm py-3 px-3 bg-[#E0E7FF] capitalize">${product.category}</div>
             <div>
                <i class="fa-solid fa-star text-amber-400"></i>
                <span class="text-[#949AA4]">3.5 (500)</span>
@@ -88,7 +88,7 @@ const showProducts = (products) => {
             <p class="text-[#161E2D] text-xl font-bold">$ 109.95</p>
             <div class=" flex gap-3 mt-3">
                <button onclick="loadProductDetails(${product.id})" class="btn btn-sm btn-outline text-[#161E2D] border-gray-300 shadow-sm flex-1"><i class="fa-regular fa-eye"></i>Details</button>
-               <button class="btn btn-primary btn-sm bg-[#4F39F6] text-white border-none flex-1"> <i class="fa-solid fa-cart-shopping"> </i>Add</button>
+               <button onclick="handleAddtoCart(${product.id})" class="btn btn-primary btn-sm bg-[#4F39F6] text-white border-none flex-1"> <i class="fa-solid fa-cart-shopping"> </i>Add</button>
             </div>
          </div>
       `;
@@ -143,7 +143,74 @@ const manageLoading = (loading) => {
    }
 };
 
+// Set cart id in localstorage
+const handleAddtoCart = (id) => {
+   console.log(id);
+   const storedCart = localStorage.getItem('cart');
 
+   let cart = [];
+   if (storedCart) {
+      cart = JSON.parse(storedCart);
+   }
+
+   if (!cart.includes(id)) {
+      cart.push(id);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      showCartCount();
+   }
+};
+
+// load cart data and count total price
+const showCartData = async () => {
+   const cartID = localStorage.getItem('cart');
+   const cartArr = JSON.parse(cartID);
+   const res = await fetch('https://fakestoreapi.com/products');
+   const allProducts = await res.json();
+
+   const userCart = allProducts.filter((product) =>
+      cartArr.includes(product.id)
+   );
+
+   const totalPrice = userCart.reduce((acc, currentValue) => {
+      return acc + currentValue.price;
+   }, 0);
+
+   showCartModal(userCart, totalPrice);
+};
+
+// Show modal
+const showCartModal = (cartData, total) => {
+   const modalBox = document.getElementById('cartModalBox');
+   modalBox.innerHTML = '';
+   cartData.forEach((cart) => {
+      const div = document.createElement('div');
+      div.innerHTML = `
+      <div class="border border-white p-3 flex items-center justify-center gap-4 bg-white rounded-lg">
+         <div>
+            <img class="max-w-10" src="${cart.image}" alt="${cart.title}">
+         </div>
+         <div>
+            <h2 class="text-sm font-medium capitalize">Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops</h2>
+            <p class="font-bold mt-2">$${cart.price}</p>
+         </div>
+      </div>
+   `;
+      modalBox.append(div);
+   });
+
+   const totalPrice = document.getElementById('totalPrice');
+   totalPrice.innerText = total.toFixed(2)
+   my_modal_2.showModal();
+};
+
+// For navbar cart count
+const showCartCount = () => {
+   const cartID = localStorage.getItem('cart');
+   const cartArr = JSON.parse(cartID);
+   const countSpan = document.getElementById('countSpan');
+   countSpan.innerText = cartArr?.length || 0;
+};
 
 loadCategories();
 loadProducts();
+showCartCount();
